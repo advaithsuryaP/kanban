@@ -1,0 +1,57 @@
+@if (column(); as col) {
+  <div class="column">
+    <div class="column-header">
+      @if (editingTitle()) {
+        <input
+          type="text"
+          class="column-title-edit"
+          [value]="newTitle()"
+          (input)="newTitle.set($any($event.target).value)"
+          (keydown.enter)="saveRename()"
+          (keydown.escape)="cancelRename()"
+          (blur)="saveRename()"
+          autofocus
+        />
+      } @else {
+        <h2 class="column-title" (dblclick)="startRename()">{{ col.title }}</h2>
+        <button type="button" class="column-rename-btn" (click)="startRename()" [attr.aria-label]="'Rename column ' + col.title">Edit</button>
+      }
+    </div>
+    <div
+      class="column-cards"
+      cdkDropList
+      [id]="col.id"
+      (cdkDropListDropped)="onDrop($event)"
+      role="region"
+      [attr.aria-label]="'Cards in ' + col.title"
+    >
+      @for (card of getCards(); track card.id) {
+        <app-card [card]="card" />
+      }
+    </div>
+    @if (showAddForm()) {
+      <div class="add-card-form">
+        <input
+          type="text"
+          placeholder="Title"
+          class="add-card-input"
+          [value]="newCardTitle()"
+          (input)="newCardTitle.set($any($event.target).value)"
+        />
+        <textarea
+          placeholder="Details"
+          class="add-card-textarea"
+          rows="2"
+          [value]="newCardDetails()"
+          (input)="newCardDetails.set($any($event.target).value)"
+        ></textarea>
+        <div class="add-card-actions">
+          <button type="button" class="btn-add" (click)="addCard()">Add</button>
+          <button type="button" class="btn-cancel" (click)="cancelAddCard()">Cancel</button>
+        </div>
+      </div>
+    } @else {
+      <button type="button" class="add-card-btn" (click)="showAddCardForm()" [attr.aria-label]="'Add card to ' + col.title">Add card</button>
+    }
+  </div>
+}

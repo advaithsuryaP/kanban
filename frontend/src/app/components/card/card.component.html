@@ -1,0 +1,9 @@
+@if (card(); as c) {
+  <div class="card" cdkDrag [cdkDragData]="c.id" role="article" [attr.aria-label]="c.title">
+    <h3 class="card-title">{{ c.title }}</h3>
+    @if (c.details) {
+      <p class="card-details">{{ c.details }}</p>
+    }
+    <button type="button" class="card-delete" (click)="deleteCard(); $event.stopPropagation()" aria-label="Delete card {{ c.title }}">Delete</button>
+  </div>
+}

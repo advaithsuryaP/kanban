@@ -1,0 +1,40 @@
+.card {
+  background: #fff;
+  border: 1px solid var(--gray-border);
+  border-left: 3px solid var(--blue-primary);
+  border-radius: 6px;
+  padding: 0.75rem 1rem;
+  margin-bottom: 0.5rem;
+  position: relative;
+  cursor: grab;
+}
+
+.card:active {
+  cursor: grabbing;
+}
+
+.card-title {
+  margin: 0 0 0.25rem;
+  font-size: 0.95rem;
+  color: var(--dark-navy, #032147);
+}
+
+.card-details {
+  margin: 0 0 0.5rem;
+  font-size: 0.85rem;
+  color: var(--gray-text, #888);
+  line-height: 1.4;
+}
+
+.card-delete {
+  font-size: 0.75rem;
+  color: var(--gray-text, #888);
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0.25rem 0;
+}
+
+.card-delete:hover {
+  color: var(--blue-primary, #209dd7);
+}
